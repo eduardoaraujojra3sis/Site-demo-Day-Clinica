@@ -221,7 +221,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative h-[100svh] min-h-[550px] max-h-[1200px] overflow-hidden bg-petroleum-deep"
+      className="relative min-h-[100svh] overflow-hidden bg-petroleum-deep"
     >
       <MouseHalo />
       <BotanicalCurves />
@@ -244,21 +244,21 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 flex h-full w-full items-center">
-        <div className="mx-auto grid h-full w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-6 py-24 md:grid-cols-12 md:gap-6 md:px-10 lg:px-16">
-          {/* ── Text ─────────────────────────────────── */}
+        {/* ── Mobile layout ──────────────────────────── */}
+        <div className="mx-auto flex h-full w-full flex-col justify-center px-5 pt-28 pb-12 md:hidden">
           <motion.div
-            className="relative z-20 flex flex-col justify-center md:col-span-7 lg:col-span-6"
+            className="relative z-20"
             style={{ y: textY }}
           >
-            <h1 className="mb-8">
+            <h1 className="mb-6">
               <MaskedTitle index={0}>
-                <span className="block font-display text-[clamp(2.2rem,6vw,5rem)] font-light leading-[1.08] text-warm-white">
+                <span className="block font-display text-[clamp(2rem,8vw,3.5rem)] font-light leading-[1.08] text-warm-white">
                   Beleza que revela
                 </span>
               </MaskedTitle>
 
               <MaskedTitle index={1}>
-                <span className="mt-2 block font-display text-[clamp(2.2rem,6vw,5rem)] font-light leading-[1.08] text-warm-white">
+                <span className="mt-1 block font-display text-[clamp(2rem,8vw,3.5rem)] font-light leading-[1.08] text-warm-white">
                   a{' '}
                   <em className="font-display italic text-champagne">sua essência.</em>
                 </span>
@@ -266,14 +266,14 @@ export default function Hero() {
             </h1>
 
             <motion.div
-              className="mb-8 h-[1px] w-16 origin-left bg-champagne/50"
+              className="mb-6 h-[1px] w-12 origin-left bg-champagne/50"
               variants={LINE_DRAW}
               initial="hidden"
               animate="visible"
             />
 
             <motion.p
-              className="mb-10 max-w-md font-sans text-sm leading-[1.8] text-sand/80 sm:text-[15px]"
+              className="mb-8 max-w-md font-sans text-sm leading-[1.8] text-sand/80"
               variants={FADE_UP}
               initial="hidden"
               animate="visible"
@@ -284,7 +284,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              className="flex flex-col gap-4 sm:flex-row sm:items-center"
+              className="flex flex-col gap-3"
               variants={FADE_UP}
               initial="hidden"
               animate="visible"
@@ -297,7 +297,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 variant="primary"
                 size="md"
-                className="!bg-champagne !text-petroleum-deep hover:!bg-copper w-full sm:w-auto"
+                className="!bg-champagne !text-petroleum-deep hover:!bg-copper w-full"
               >
                 Agendar minha avaliação
               </Button>
@@ -306,7 +306,7 @@ export default function Hero() {
                 href="#manifesto"
                 variant="ghost"
                 size="md"
-                className="!text-warm-white/60 after:!bg-warm-white/60 hover:!text-warm-white w-full sm:w-auto"
+                className="!text-warm-white/60 after:!bg-warm-white/60 hover:!text-warm-white w-full"
                 onClick={(e) => {
                   e.preventDefault()
                   handleScroll()
@@ -317,34 +317,31 @@ export default function Hero() {
             </motion.div>
 
             <motion.div
-              className="mt-12 flex items-center gap-3"
+              className="mt-8 flex items-center gap-3"
               variants={FADE_UP}
               initial="hidden"
               animate="visible"
               custom={1.8}
             >
-              <div className="h-[1px] w-8 bg-champagne/30" />
-              <p className="font-serif text-xs italic tracking-wide text-sand/60">
+              <div className="h-[1px] w-6 bg-champagne/30" />
+              <p className="font-serif text-[11px] italic tracking-wide text-sand/60">
                 Dra. Dayse Rodrigues · Farmacêutica esteta
               </p>
             </motion.div>
           </motion.div>
 
-          {/* ── Image ────────────────────────────────── */}
+          {/* Mobile image — smaller, below text */}
           <motion.div
-            className="relative z-10 md:col-span-5 lg:col-span-5 lg:col-start-8"
-            initial={{ opacity: 0, scale: 1.08, x: 40 }}
-            animate={hasLoaded ? { opacity: 1, scale: 1, x: 0 } : {}}
+            className="relative z-10 mt-8 w-full"
+            initial={{ opacity: 0, scale: 1.08, y: 30 }}
+            animate={hasLoaded ? { opacity: 1, scale: 1, y: 0 } : {}}
             transition={{ duration: 1.6, ease: EASE, delay: 0.3 }}
           >
-            <div className="relative mx-auto w-full max-w-[340px] md:max-w-none">
+            <div className="relative mx-auto w-full max-w-[280px]">
               <OrganicMask>
                 <motion.div
                   className="aspect-[3/4] w-full"
-                  style={{
-                    y: imageY,
-                    scale: imageScale,
-                  }}
+                  style={{ y: imageY, scale: imageScale }}
                 >
                   <img
                     src="/images/day-clinica/Dra, Dayse Rodrigues.png"
@@ -354,31 +351,158 @@ export default function Hero() {
                 </motion.div>
               </OrganicMask>
 
-              {/* Frosted glass accent card */}
               <motion.div
-                className="absolute -bottom-6 -left-6 z-30 rounded-2xl border border-white/[0.08] bg-white/[0.06] px-5 py-4 backdrop-blur-md sm:-bottom-8 sm:-left-8"
-                initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                className="absolute -bottom-4 -left-4 z-30 rounded-xl border border-white/[0.08] bg-white/[0.06] px-4 py-3 backdrop-blur-md"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.8, duration: 0.8, ease: EASE }}
               >
-                <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-warm-white/60">
+                <p className="font-sans text-[9px] uppercase tracking-[0.2em] text-warm-white/60">
                   Estética · Saúde
                 </p>
-                <p className="mt-1 font-display text-lg italic text-champagne/80">
+                <p className="mt-0.5 font-display text-sm italic text-champagne/80">
                   Essência em Cada Detalhe
                 </p>
               </motion.div>
-
-              {/* Thin decorative line */}
-              <motion.div
-                className="absolute -right-4 top-[15%] hidden h-[120px] w-[1px] bg-gradient-to-b from-transparent via-champagne/20 to-transparent lg:block"
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ delay: 2, duration: 1.2, ease: EASE }}
-                style={{ transformOrigin: 'top' }}
-              />
             </div>
           </motion.div>
+        </div>
+
+        {/* ── Desktop layout ────────────────────────── */}
+        <div className="hidden md:mx-auto md:flex md:h-full md:w-full md:max-w-[1400px] md:items-center md:px-10 md:py-24 lg:px-16">
+          <div className="grid h-full w-full grid-cols-12 items-center gap-6">
+            {/* ── Text ─────────────────────────────────── */}
+            <motion.div
+              className="relative z-20 col-span-7 lg:col-span-6"
+              style={{ y: textY }}
+            >
+              <h1 className="mb-8">
+                <MaskedTitle index={0}>
+                  <span className="block font-display text-[clamp(2.2rem,6vw,5rem)] font-light leading-[1.08] text-warm-white">
+                    Beleza que revela
+                  </span>
+                </MaskedTitle>
+
+                <MaskedTitle index={1}>
+                  <span className="mt-2 block font-display text-[clamp(2.2rem,6vw,5rem)] font-light leading-[1.08] text-warm-white">
+                    a{' '}
+                    <em className="font-display italic text-champagne">sua essência.</em>
+                  </span>
+                </MaskedTitle>
+              </h1>
+
+              <motion.div
+                className="mb-8 h-[1px] w-16 origin-left bg-champagne/50"
+                variants={LINE_DRAW}
+                initial="hidden"
+                animate="visible"
+              />
+
+              <motion.p
+                className="mb-10 max-w-md font-sans text-sm leading-[1.8] text-sand/80 sm:text-[15px]"
+                variants={FADE_UP}
+                initial="hidden"
+                animate="visible"
+                custom={1.2}
+              >
+                Estética, saúde e bem-estar em uma experiência criada para valorizar
+                sua beleza com cuidado, conhecimento e intenção.
+              </motion.p>
+
+              <motion.div
+                className="flex flex-col gap-4 sm:flex-row sm:items-center"
+                variants={FADE_UP}
+                initial="hidden"
+                animate="visible"
+                custom={1.5}
+              >
+                <Button
+                  as="a"
+                  href={HERO_WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="primary"
+                  size="md"
+                  className="!bg-champagne !text-petroleum-deep hover:!bg-copper w-full sm:w-auto"
+                >
+                  Agendar minha avaliação
+                </Button>
+                <Button
+                  as="a"
+                  href="#manifesto"
+                  variant="ghost"
+                  size="md"
+                  className="!text-warm-white/60 after:!bg-warm-white/60 hover:!text-warm-white w-full sm:w-auto"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleScroll()
+                  }}
+                >
+                  Conhecer a Day Clínica
+                </Button>
+              </motion.div>
+
+              <motion.div
+                className="mt-12 flex items-center gap-3"
+                variants={FADE_UP}
+                initial="hidden"
+                animate="visible"
+                custom={1.8}
+              >
+                <div className="h-[1px] w-8 bg-champagne/30" />
+                <p className="font-serif text-xs italic tracking-wide text-sand/60">
+                  Dra. Dayse Rodrigues · Farmacêutica esteta
+                </p>
+              </motion.div>
+            </motion.div>
+
+            {/* ── Image ────────────────────────────────── */}
+            <motion.div
+              className="relative z-10 col-span-5 lg:col-span-5 lg:col-start-8"
+              initial={{ opacity: 0, scale: 1.08, x: 40 }}
+              animate={hasLoaded ? { opacity: 1, scale: 1, x: 0 } : {}}
+              transition={{ duration: 1.6, ease: EASE, delay: 0.3 }}
+            >
+              <div className="relative mx-auto w-full max-w-none">
+                <OrganicMask>
+                  <motion.div
+                    className="aspect-[3/4] w-full"
+                    style={{ y: imageY, scale: imageScale }}
+                  >
+                    <img
+                      src="/images/day-clinica/Dra, Dayse Rodrigues.png"
+                      alt="Dra. Dayse Rodrigues"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </motion.div>
+                </OrganicMask>
+
+                {/* Frosted glass accent card */}
+                <motion.div
+                  className="absolute -bottom-6 -left-6 z-30 rounded-2xl border border-white/[0.08] bg-white/[0.06] px-5 py-4 backdrop-blur-md sm:-bottom-8 sm:-left-8"
+                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ delay: 1.8, duration: 0.8, ease: EASE }}
+                >
+                  <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-warm-white/60">
+                    Estética · Saúde
+                  </p>
+                  <p className="mt-1 font-display text-lg italic text-champagne/80">
+                    Essência em Cada Detalhe
+                  </p>
+                </motion.div>
+
+                {/* Thin decorative line */}
+                <motion.div
+                  className="absolute -right-4 top-[15%] hidden h-[120px] w-[1px] bg-gradient-to-b from-transparent via-champagne/20 to-transparent lg:block"
+                  initial={{ scaleY: 0 }}
+                  animate={{ scaleY: 1 }}
+                  transition={{ delay: 2, duration: 1.2, ease: EASE }}
+                  style={{ transformOrigin: 'top' }}
+                />
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
 
